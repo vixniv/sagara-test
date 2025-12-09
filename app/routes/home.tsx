@@ -1,3 +1,4 @@
+import { redirect } from "react-router";
 import type { Route } from "./+types/home";
 
 export function meta({}: Route.MetaArgs) {
@@ -5,6 +6,13 @@ export function meta({}: Route.MetaArgs) {
     { title: "Sagara Dashboard" },
     { name: "description", content: "Welcome to Sagara Dashboard!" },
   ];
+}
+
+export async function clientLoader({ params }: Route.ClientLoaderArgs) {
+  const token = sessionStorage.getItem("token");
+  if (!token) {
+    return redirect("/login");
+  }
 }
 
 export default function Home() {
