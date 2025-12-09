@@ -6,7 +6,12 @@ export function meta({}: Route.MetaArgs) {
   return [{ title: "Login" }, { name: "description", content: "Login" }];
 }
 
-export async function clientLoader({ params }: Route.ClientLoaderArgs) {}
+export async function clientLoader({ params }: Route.ClientLoaderArgs) {
+  const token = sessionStorage.getItem("token");
+  if (token) {
+    return redirect("/");
+  }
+}
 
 export default function Login() {
   const [email, setEmail] = useState("");

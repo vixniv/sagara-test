@@ -17,38 +17,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 }
 
 export default function Home() {
-  const [tableData, setTableData] = useState([
-    {
-      id: 122,
-      name: "Alicia Room",
-      email: "aliciaroom@gmail.com",
-      createdAt: "12/6/25",
-    },
-    {
-      id: 273,
-      name: "Thanos Excellent",
-      email: "thisisthanos@gmail.com",
-      createdAt: "5/7/25",
-    },
-    {
-      id: 15,
-      name: "John Dev",
-      email: "johndev@gmail.com",
-      createdAt: "2/8/25",
-    },
-    {
-      id: 28,
-      name: "Svelte vs React",
-      email: "sveltewin@gmail.com",
-      createdAt: "10/10/25",
-    },
-    {
-      id: 7,
-      name: "Kami",
-      email: "kami@gmail.com",
-      createdAt: "22/12/25",
-    },
-  ]);
+  const [tableData, setTableData] = useState(data);
 
   const handleSort = (key: string) => {
     const sortedData = [...tableData].sort((a: any, b: any) => {
@@ -57,6 +26,17 @@ export default function Home() {
       return 0;
     });
     setTableData(sortedData);
+  };
+
+  const handleSearch = (query: string) => {
+    const filteredData = data.filter(
+      (item) =>
+        item.name.toLowerCase().includes(query.toLowerCase()) ||
+        item.email.toLowerCase().includes(query.toLowerCase()) ||
+        item.id.toString().includes(query) ||
+        item.createdAt.toLowerCase().includes(query.toLowerCase())
+    );
+    setTableData(filteredData);
   };
 
   return (
@@ -122,6 +102,7 @@ export default function Home() {
           <input
             className="mb-6 px-[18px] text-[#A4A4A4] w-full outline-none"
             placeholder="Search Data..."
+            onChange={(e) => handleSearch(e.target.value)}
           />
           <table className="w-full text-left">
             <thead>
@@ -176,3 +157,36 @@ export default function Home() {
     </div>
   );
 }
+
+const data = [
+  {
+    id: 122,
+    name: "Alicia Room",
+    email: "aliciaroom@gmail.com",
+    createdAt: "12/6/25",
+  },
+  {
+    id: 273,
+    name: "Thanos Excellent",
+    email: "thisisthanos@gmail.com",
+    createdAt: "5/7/25",
+  },
+  {
+    id: 15,
+    name: "John Dev",
+    email: "johndev@gmail.com",
+    createdAt: "2/8/25",
+  },
+  {
+    id: 28,
+    name: "Svelte vs React",
+    email: "sveltewin@gmail.com",
+    createdAt: "10/10/25",
+  },
+  {
+    id: 7,
+    name: "Kami",
+    email: "kami@gmail.com",
+    createdAt: "22/12/25",
+  },
+];
