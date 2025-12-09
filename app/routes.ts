@@ -7,7 +7,7 @@ import {
 
 export default [
   layout("./components/Layout.tsx", [
-    index("routes/home.tsx"),
+    route("/", "./routes/home.tsx"),
     route("/login", "./routes/login.tsx"),
   ]),
 ] satisfies RouteConfig;
