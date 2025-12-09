@@ -1,5 +1,6 @@
 import { redirect } from "react-router";
 import type { Route } from "./+types/home";
+import { useState } from "react";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -16,6 +17,48 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 }
 
 export default function Home() {
+  const [tableData, setTableData] = useState([
+    {
+      id: 122,
+      name: "Alicia Room",
+      email: "aliciaroom@gmail.com",
+      createdAt: "12/6/25",
+    },
+    {
+      id: 273,
+      name: "Thanos Excellent",
+      email: "thisisthanos@gmail.com",
+      createdAt: "5/7/25",
+    },
+    {
+      id: 15,
+      name: "John Dev",
+      email: "johndev@gmail.com",
+      createdAt: "2/8/25",
+    },
+    {
+      id: 28,
+      name: "Svelte vs React",
+      email: "sveltewin@gmail.com",
+      createdAt: "10/10/25",
+    },
+    {
+      id: 7,
+      name: "Kami",
+      email: "kami@gmail.com",
+      createdAt: "22/12/25",
+    },
+  ]);
+
+  const handleSort = (key: string) => {
+    const sortedData = [...tableData].sort((a: any, b: any) => {
+      if (a[key] < b[key]) return -1;
+      if (a[key] > b[key]) return 1;
+      return 0;
+    });
+    setTableData(sortedData);
+  };
+
   return (
     <div className="flex">
       <nav className="w-[220px] pl-6 pt-[50px] border-r border-[#2C2C2E] sticky h-[calc(100vh-57px)]">
@@ -83,25 +126,49 @@ export default function Home() {
           <table className="w-full text-left">
             <thead>
               <tr className="bg-[#232323]">
-                <th className="px-[18px] py-4 font-normal">ID</th>
-                <th className="px-[18px] py-4 font-normal">Name</th>
-                <th className="px-[18px] py-4 font-normal">Email</th>
-                <th className="px-[18px] py-4 font-normal">Created at</th>
+                <th className="px-[18px] py-4 font-normal">
+                  <span
+                    className="cursor-pointer"
+                    onClick={() => handleSort("id")}
+                  >
+                    ID
+                  </span>
+                </th>
+                <th className="px-[18px] py-4 font-normal">
+                  <span
+                    className="cursor-pointer"
+                    onClick={() => handleSort("name")}
+                  >
+                    Name
+                  </span>
+                </th>
+                <th className="px-[18px] py-4 font-normal">
+                  <span
+                    className="cursor-pointer"
+                    onClick={() => handleSort("email")}
+                  >
+                    Email
+                  </span>
+                </th>
+                <th className="px-[18px] py-4 font-normal">
+                  <span
+                    className="cursor-pointer"
+                    onClick={() => handleSort("createdAt")}
+                  >
+                    Created at
+                  </span>
+                </th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="px-[18px] py-4">122</td>
-                <td className="px-[18px] py-4">Alicia Room</td>
-                <td className="px-[18px] py-4">aliciaroom@gmail.com</td>
-                <td className="px-[18px] py-4">12/6/25</td>
-              </tr>
-              <tr>
-                <td className="px-[18px] py-4">122</td>
-                <td className="px-[18px] py-4">Alicia Room</td>
-                <td className="px-[18px] py-4">aliciaroom@gmail.com</td>
-                <td className="px-[18px] py-4">12/6/25</td>
-              </tr>
+              {tableData.map((data) => (
+                <tr key={data.id}>
+                  <td className="px-[18px] py-4">{data.id}</td>
+                  <td className="px-[18px] py-4">{data.name}</td>
+                  <td className="px-[18px] py-4">{data.email}</td>
+                  <td className="px-[18px] py-4">{data.createdAt}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </section>
